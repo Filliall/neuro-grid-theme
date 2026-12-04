@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# NEURO-GRID KDE Plasma 6 Theme Installer (v2.1)
+# NEURO-GRID KDE Plasma 6 Theme Installer (v2.2)
 # Compatível com SysVinit/systemd, /usr e /opt/kf6, Wayland e X11.
 #
 # Uso:
 #   ./install.sh                  Instala para o usuário atual e aplica o tema
 #   ./install.sh --no-apply       Instala para o usuário atual sem alterar o tema ativo
+#   ./install.sh --with-style     Compila e instala o estilo de aplicativos Qt6 (Neuro-Grid)
 #   ./install.sh --with-sddm      Instala para o usuário atual + instala/ativa o tema no SDDM
 #   ./install.sh --with-plymouth  Instala para o usuário atual + instala o tema Plymouth
-#   sudo ./install.sh --system    Instala para todos os usuários do sistema (inclui SDDM e Plymouth)
+#   sudo ./install.sh --system    Instala para todos os usuários (inclui estilo Qt6, SDDM e Plymouth)
 
 set -euo pipefail
 
@@ -16,6 +17,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 MODE="user"
 APPLY=1
+WITH_STYLE=0
 WITH_SDDM=0
 WITH_PLYMOUTH=0
 
@@ -24,11 +26,15 @@ for arg in "$@"; do
         --system)
             MODE="system"
             APPLY=0
+            WITH_STYLE=1
             WITH_SDDM=1
             WITH_PLYMOUTH=1
             ;;
         --no-apply)
             APPLY=0
+            ;;
+        --with-style)
+            WITH_STYLE=1
             ;;
         --with-sddm)
             WITH_SDDM=1
@@ -37,7 +43,7 @@ for arg in "$@"; do
             WITH_PLYMOUTH=1
             ;;
         -h|--help)
-            echo "Uso: $0 [--no-apply] [--with-sddm] [--with-plymouth] [--system]"
+            echo "Uso: $0 [--no-apply] [--with-style] [--with-sddm] [--with-plymouth] [--system]"
             exit 0
             ;;
         *)
@@ -187,6 +193,45 @@ if [ "$WITH_PLYMOUTH" -eq 1 ] && [ -d "${SCRIPT_DIR}/plymouth/${THEME_NAME}" ]; 
     echo "  [OK] Tema Plymouth instalado em /usr/share/plymouth/themes/${THEME_NAME}"
 fi
 
+# 12. Estilo de Aplicativos Qt6 nativo (Neuro-Grid QStylePlugin)
+if [ "$WITH_STYLE" -eq 1 ] && [ -f "${SCRIPT_DIR}/style/CMakeLists.txt" ]; then
+    echo "==> Compilando estilo de aplicativos Qt6 (Neuro-Grid)..."
+    STYLE_BUILD="$(mktemp -d /tmp/neurogrid-style-build.XXXXXX)"
+    CMAKE_EXTRA=()
+    if [ -n "${QT6DIR:-}" ] && [ -d "${QT6DIR}" ]; then
+        CMAKE_EXTRA+=("-DCMAKE_PREFIX_PATH=${QT6DIR}")
+    elif [ -d /opt/qt6 ]; then
+        CMAKE_EXTRA+=("-DCMAKE_PREFIX_PATH=/opt/qt6")
+    else
+        for qd in /opt/qt-6*; do
+            [ -d "$qd" ] && CMAKE_EXTRA+=("-DCMAKE_PREFIX_PATH=${qd}") && break
+        done
+    fi
+
+    STYLE_PLUGIN_DIR="/usr/lib/plugins/styles"
+    if [ ! -d "/usr/lib/plugins/styles" ] && command -v qtpaths6 >/dev/null 2>&1; then
+        STYLE_PLUGIN_DIR="$(qtpaths6 --plugin-dir)/styles"
+    fi
+    KSTYLE_DIR="/usr/share/kstyle/themes"
+    [ -d /opt/kf6/share/kstyle/themes ] && KSTYLE_DIR="/opt/kf6/share/kstyle/themes"
+
+    cmake -S "${SCRIPT_DIR}/style" -B "${STYLE_BUILD}" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DBUILD_PREVIEW=OFF \
+        -DQT6_STYLE_PLUGIN_DIR="${STYLE_PLUGIN_DIR}" \
+        -DKSTYLE_THEMES_DIR="${KSTYLE_DIR}" \
+        "${CMAKE_EXTRA[@]}"
+    cmake --build "${STYLE_BUILD}" -j"$(nproc 2>/dev/null || echo 4)"
+
+    if [ "$(id -u)" -eq 0 ]; then
+        cmake --install "${STYLE_BUILD}"
+    else
+        sudo cmake --install "${STYLE_BUILD}"
+    fi
+    rm -rf "${STYLE_BUILD}"
+    echo "  [OK] Estilo de aplicativos Qt6 instalado em ${STYLE_PLUGIN_DIR}/neurogrid6.so"
+fi
+
 # Atualiza caches de ícones e KDE
 if command -v gtk-update-icon-cache >/dev/null 2>&1; then
     gtk-update-icon-cache -q -t -f "${ICON_DIR}/${THEME_NAME}" 2>/dev/null || true
@@ -206,8 +251,13 @@ if [ "$MODE" = "user" ]; then
         plasma-apply-desktoptheme "${THEME_NAME}" 2>/dev/null || true
         plasma-apply-cursortheme "${THEME_NAME}-cursors" 2>/dev/null || true
         if command -v kwriteconfig6 >/dev/null 2>&1; then
+            WIDGET_STYLE="Breeze"
+            if [ -f /usr/lib/plugins/styles/neurogrid6.so ] || \
+               (command -v qtpaths6 >/dev/null 2>&1 && [ -f "$(qtpaths6 --plugin-dir)/styles/neurogrid6.so" ]); then
+                WIDGET_STYLE="Neuro-Grid"
+            fi
             kwriteconfig6 --file kdeglobals --group Icons --key Theme "${THEME_NAME}"
-            kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle "Breeze"
+            kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle "${WIDGET_STYLE}"
             kwriteconfig6 --file kcminputrc --group Mouse --key cursorTheme "${THEME_NAME}-cursors"
             kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library "org.kde.kwin.aurorae"
             kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "__aurorae__svg__${THEME_NAME}"

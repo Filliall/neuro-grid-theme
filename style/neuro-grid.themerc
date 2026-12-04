@@ -1,0 +1,7 @@
+[Misc]
+Name=Neuro-Grid
+Name[pt_BR]=Neuro-Grid
+Comment=Cyberpunk/Sci-Fi Neon Widget Style for Orion OS and KDE Plasma 6
+Comment[pt_BR]=Estilo de Aplicativos Cyberpunk/Sci-Fi Neon para Orion OS e KDE Plasma 6
+[KDE]
+WidgetStyle=Neuro-Grid

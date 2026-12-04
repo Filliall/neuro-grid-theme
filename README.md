@@ -2,10 +2,13 @@
 
 Um tema cyberpunk completo para **KDE Plasma 6** e **Orion OS**, inspirado em interfaces neurais, circuitos neon e monitores CRT.
 
+![Neuro-Grid Qt6 Application Style Preview](style/preview.png)
+
 ## ✨ Características
 
+- **⚡ Estilo de Aplicativos Qt6 Nativo (`Neuro-Grid`)**: Plugin C++ (`QStylePlugin`) que aparece nativamente em **Configurações do Sistema → Estilo do Aplicativo** ao lado de Breeze, Oxygen e Fusion — com cantos chanfrados estilo HUD, radio buttons hexagonais, barras de progresso e sliders em gradiente ciano→violeta→magenta, foco neon e scrollbars minimalistas
 - **🎨 Paleta de Cores Neon**: Ciano elétrico (`#00FFFF`) e Magenta (`#FF00FF`) sobre fundo escuro de alto contraste
-- **🧩 Pacote de Ícones Nítidos (v2.1)**: Mais de **2.580 ícones** re-renderizados em tamanhos exatos (`16×16`, `22×22`, `32×32`, `48×48`, `128×128`) + SVGs escaláveis, sem borrão de reescala fracionária e com **820+ symlinks** cobrindo KDE Plasma 6 (`org.kde.*`), GNOME (`org.gnome.*`), XFCE (`org.xfce.*`), Flatpak, Qt6 e apps nativos do Orion OS (`orionfiles`, `orion-logo`, `orion-apps-manager`, `start-orion`)
+- **🧩 Pacote de Ícones Nítidos**: Mais de **2.580 ícones** re-renderizados em tamanhos exatos (`16×16`, `22×22`, `32×32`, `48×48`, `128×128`) + SVGs escaláveis, sem borrão de reescala fracionária e com **820+ symlinks** cobrindo KDE Plasma 6 (`org.kde.*`), GNOME (`org.gnome.*`), XFCE (`org.xfce.*`), Flatpak, Qt6 e apps nativos do Orion OS (`orionfiles`, `orion-logo`, `orion-apps-manager`, `start-orion`)
 - **📺 Wallpaper 4K CRT**: Grid de perspectiva e scanlines em alta definição
 - **🔤 Fonte Nasalization**: Tipografia futurista incluída e instalada automaticamente
 - **🌌 Tema Global, Splash Screen, SDDM & Plymouth**: Identidade visual unificada do boot ao desktop
@@ -14,6 +17,7 @@ Um tema cyberpunk completo para **KDE Plasma 6** e **Orion OS**, inspirado em in
 
 | Diretório | Descrição |
 |-----------|-----------|
+| `style/` | Estilo de aplicativos Qt6 nativo em C++ (`neurogrid6.so` + `neuro-grid.themerc` + `neurogrid-preview`) |
 | `colors/` | Esquema de cores `Neuro-Grid.colors` |
 | `plasma/` | Tema do Plasma 6 (`desktoptheme/neuro-grid`) com `metadata.json` nativo |
 | `look-and-feel/` | Tema Global e Splash Screen QML (`org.neurogrid.desktop`) |
@@ -33,8 +37,8 @@ Um tema cyberpunk completo para **KDE Plasma 6** e **Orion OS**, inspirado em in
 git clone https://github.com/Filliall/neuro-grid-theme.git
 cd neuro-grid-theme
 
-# Instala para o usuário atual e aplica no KDE Plasma 6
-./install.sh
+# Instala o tema completo + compila e ativa o Estilo de Aplicativos Qt6 Neuro-Grid
+./install.sh --with-style
 ```
 
 ### Opções do Instalador
@@ -42,10 +46,11 @@ cd neuro-grid-theme
 | Comando | Ação |
 |---------|------|
 | `./install.sh` | Instala para o usuário atual (`~/.local/share`) e aplica o tema |
+| `./install.sh --with-style` | Compila e instala o plugin Qt6 `neurogrid6.so` e ativa **Neuro-Grid** em Estilo do Aplicativo |
 | `./install.sh --no-apply` | Instala/atualiza os arquivos do tema sem alterar o tema ativo |
 | `./install.sh --with-sddm` | Instala para o usuário atual + instala e ativa o tema de login SDDM |
 | `./install.sh --with-plymouth` | Instala para o usuário atual + instala o tema de boot Plymouth |
-| `sudo ./install.sh --system` | Instala globalmente no sistema (`/usr/share` ou `/opt/kf6/share`), incluindo SDDM e Plymouth |
+| `sudo ./install.sh --system` | Instala globalmente no sistema (`/usr/share` ou `/opt/kf6/share`), incluindo estilo Qt6, SDDM e Plymouth |
 
 ## 🛠️ Manutenção dos Symlinks de Ícones
 
