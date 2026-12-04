@@ -1,0 +1,12 @@
+[Animations]
+Enabled=true
+Duration=150
+
+[WindowOpen]
+Duration=200
+Effect=Fade|Scale
+
+[ButtonHover]
+Duration=100
+Effect=Glow
+GlowColor=0,255,255

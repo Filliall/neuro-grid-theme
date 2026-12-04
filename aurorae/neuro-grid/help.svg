@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glow-hover" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g id="active-center">
+    <circle cx="12" cy="12" r="10" fill="rgba(0,255,128,0.1)" stroke="#00FF80" stroke-width="1.5" filter="url(#glow)"/>
+    <text x="12" y="18" font-family="monospace" font-size="14" fill="#00FF80" text-anchor="middle" font-weight="bold">?</text>
+    <circle cx="12" cy="12" r="7" fill="none" stroke="#00FF80" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.5"/>
+  </g>
+
+  <g id="inactive-center" opacity="0.5">
+    <circle cx="12" cy="12" r="10" fill="rgba(0,255,128,0.05)" stroke="#00FF80" stroke-width="1"/>
+    <text x="12" y="18" font-family="monospace" font-size="14" fill="#00FF80" text-anchor="middle" font-weight="bold">?</text>
+  </g>
+
+  <g id="hover-center">
+    <circle cx="12" cy="12" r="10" fill="rgba(0,255,128,0.3)" stroke="#00FF80" stroke-width="2" filter="url(#glow-hover)"/>
+    <text x="12" y="18" font-family="monospace" font-size="14" fill="#00FF80" text-anchor="middle" font-weight="bold">?</text>
+    <circle cx="12" cy="12" r="7" fill="none" stroke="#00FF80" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.8"/>
+  </g>
+  
+  <g id="pressed-center">
+    <circle cx="12" cy="12" r="10" fill="rgba(0,255,128,0.5)" stroke="#00FF80" stroke-width="2"/>
+    <text x="12" y="18" font-family="monospace" font-size="14" fill="#00FF80" text-anchor="middle" font-weight="bold">?</text>
+  </g>
+</svg>

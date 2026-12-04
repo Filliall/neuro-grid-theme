@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glow-hover" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g id="active-center">
+    <circle cx="12" cy="12" r="10" fill="rgba(255,0,255,0.1)" stroke="#FF00FF" stroke-width="1.5" filter="url(#glow)"/>
+    <rect x="7" y="7" width="3" height="3" fill="#FF00FF"/>
+    <rect x="14" y="7" width="3" height="3" fill="#FF00FF"/>
+    <rect x="7" y="14" width="3" height="3" fill="#FF00FF"/>
+    <rect x="14" y="14" width="3" height="3" fill="#FF00FF"/>
+  </g>
+
+  <g id="inactive-center" opacity="0.5">
+    <circle cx="12" cy="12" r="10" fill="rgba(255,0,255,0.05)" stroke="#FF00FF" stroke-width="1"/>
+    <rect x="7" y="7" width="3" height="3" fill="#FF00FF"/>
+    <rect x="14" y="7" width="3" height="3" fill="#FF00FF"/>
+    <rect x="7" y="14" width="3" height="3" fill="#FF00FF"/>
+    <rect x="14" y="14" width="3" height="3" fill="#FF00FF"/>
+  </g>
+
+  <g id="hover-center">
+    <circle cx="12" cy="12" r="10" fill="rgba(255,0,255,0.3)" stroke="#FF00FF" stroke-width="2" filter="url(#glow-hover)"/>
+    <rect x="7" y="7" width="3.5" height="3.5" fill="#FF00FF"/>
+    <rect x="14" y="7" width="3.5" height="3.5" fill="#FF00FF"/>
+    <rect x="7" y="14" width="3.5" height="3.5" fill="#FF00FF"/>
+    <rect x="14" y="14" width="3.5" height="3.5" fill="#FF00FF"/>
+  </g>
+
+  <g id="pressed-center">
+    <circle cx="12" cy="12" r="10" fill="rgba(255,0,255,0.5)" stroke="#FF00FF" stroke-width="2"/>
+    <rect x="7" y="7" width="4" height="4" fill="#FF00FF"/>
+    <rect x="14" y="7" width="4" height="4" fill="#FF00FF"/>
+    <rect x="7" y="14" width="4" height="4" fill="#FF00FF"/>
+    <rect x="14" y="14" width="4" height="4" fill="#FF00FF"/>
+  </g>
+</svg>

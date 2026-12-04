@@ -1,0 +1,256 @@
+/* NEURO-GRID Plasma Theme Stylesheet */
+
+/* Base Background */
+Plasma::Panel {
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(0, 255, 255, 0.55);
+    box-shadow: 0 0 14px rgba(0, 255, 255, 0.22);
+}
+
+/* Buttons - Electric activation effect */
+Plasma::Button {
+    background: rgba(0, 20, 20, 0.9);
+    border: 1px solid rgba(0, 255, 255, 0.75);
+    color: #C0FFFF;
+    font-family: "Source Code Pro", "OCR A", monospace;
+    padding: 4px 8px;
+    box-shadow: 0 0 6px rgba(0, 255, 255, 0.14);
+}
+
+Plasma::Button:hover {
+    background: rgba(0, 255, 255, 0.2);
+    border: 1px solid #00FFFF;
+    color: #00FFFF;
+    box-shadow: 0 0 8px #00FFFF;
+}
+
+Plasma::Button:pressed {
+    background: rgba(255, 0, 255, 0.3);
+    border: 1px solid #FF00FF;
+    color: #FF00FF;
+    box-shadow: 0 0 12px #FF00FF;
+}
+
+/* Line Edits - Data input fields */
+Plasma::LineEdit {
+    background: rgba(0, 10, 10, 0.95);
+    border: 1px solid rgba(0, 255, 255, 0.72);
+    color: #00FFFF;
+    font-family: "Source Code Pro", monospace;
+    selection-background-color: #00FFFF;
+    selection-color: #000000;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.16);
+}
+
+/* Tooltips - Data readouts */
+Plasma::ToolTip {
+    background: rgba(0, 5, 5, 0.95);
+    border: 1px solid rgba(255, 0, 255, 0.85);
+    color: #C0FFFF;
+    font-family: "Source Code Pro", monospace;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.18);
+}
+
+/* Progress Bars - Data transmission */
+Plasma::ProgressBar {
+    background: rgba(0, 20, 20, 0.8);
+    border: 1px solid rgba(0, 255, 255, 0.45);
+}
+
+Plasma::ProgressBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #00FFFF,
+        stop:0.5 #FF00FF,
+        stop:1 #00FFFF);
+}
+
+/* Scrollbars */
+Plasma::ScrollBar {
+    background: rgba(0, 10, 10, 0.8);
+    border: 1px solid rgba(0, 255, 255, 0.38);
+    width: 12px;
+}
+
+Plasma::ScrollBar::handle {
+    background: rgba(0, 255, 255, 0.4);
+    border: 1px solid #00FFFF;
+    min-height: 20px;
+}
+
+Plasma::ScrollBar::handle:hover {
+    background: rgba(255, 0, 255, 0.5);
+    border: 1px solid #FF00FF;
+}
+
+/* Sliders */
+Plasma::Slider {
+    background: transparent;
+}
+
+Plasma::Slider::groove {
+    background: rgba(0, 255, 255, 0.2);
+    border: 1px solid rgba(0, 255, 255, 0.75);
+    height: 4px;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.16);
+}
+
+Plasma::Slider::handle {
+    background: #00FFFF;
+    border: 2px solid #FF00FF;
+    width: 16px;
+    height: 16px;
+    border-radius: 0;
+    margin: -6px 0;
+}
+
+Plasma::Slider::handle:hover {
+    background: #FF00FF;
+    box-shadow: 0 0 10px #FF00FF;
+}
+
+/* Checkboxes - Circuit nodes */
+Plasma::CheckBox {
+    color: #C0FFFF;
+    font-family: "Source Code Pro", monospace;
+    spacing: 8px;
+}
+
+Plasma::CheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    background: rgba(0, 20, 20, 0.9);
+    border: 1px solid rgba(0, 255, 255, 0.75);
+}
+
+Plasma::CheckBox::indicator:checked {
+    background: rgba(0, 255, 255, 0.3);
+    border: 1px solid #00FFFF;
+    image: url(check.svg);
+}
+
+/* Radio Buttons */
+Plasma::RadioButton {
+    color: #C0FFFF;
+    font-family: "Source Code Pro", monospace;
+    spacing: 8px;
+}
+
+Plasma::RadioButton::indicator {
+    width: 16px;
+    height: 16px;
+    background: rgba(0, 20, 20, 0.9);
+    border: 1px solid rgba(0, 255, 255, 0.75);
+    border-radius: 0;
+}
+
+Plasma::RadioButton::indicator:checked {
+    background: rgba(255, 0, 255, 0.4);
+    border: 1px solid #FF00FF;
+}
+
+/* Combo Box - Data selector */
+Plasma::ComboBox {
+    background: rgba(0, 15, 15, 0.9);
+    border: 1px solid rgba(0, 255, 255, 0.78);
+    color: #00FFFF;
+    font-family: "Source Code Pro", monospace;
+    padding: 4px 8px;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.14);
+}
+
+Plasma::ComboBox:hover {
+    background: rgba(0, 255, 255, 0.15);
+    border: 1px solid #00FFFF;
+}
+
+Plasma::ComboBox::drop-down {
+    border: none;
+    width: 24px;
+}
+
+Plasma::ComboBox QAbstractItemView {
+    background: rgba(0, 10, 10, 0.95);
+    border: 1px solid rgba(0, 255, 255, 0.78);
+    color: #C0FFFF;
+    selection-background-color: rgba(0, 255, 255, 0.3);
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.16);
+}
+
+/* Menus - Command interface */
+Plasma::Menu {
+    background: rgba(0, 8, 8, 0.95);
+    border: 1px solid rgba(0, 255, 255, 0.82);
+    color: #C0FFFF;
+    font-family: "Source Code Pro", monospace;
+    box-shadow: 0 0 14px rgba(0, 255, 255, 0.18);
+}
+
+Plasma::Menu::item {
+    padding: 6px 24px;
+    border: none;
+}
+
+Plasma::Menu::item:selected {
+    background: rgba(0, 255, 255, 0.2);
+    border-left: 2px solid #00FFFF;
+    color: #00FFFF;
+}
+
+Plasma::Menu::separator {
+    height: 1px;
+    background: rgba(0, 255, 255, 0.3);
+    margin: 4px 8px;
+}
+
+/* List Views - Data streams */
+Plasma::ListView {
+    background: rgba(0, 5, 5, 0.8);
+    border: 1px solid rgba(0, 255, 255, 0.5);
+    color: #C0FFFF;
+    font-family: "Source Code Pro", monospace;
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.12);
+}
+
+Plasma::ListView::item {
+    padding: 4px 8px;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.08);
+}
+
+Plasma::ListView::item:selected {
+    background: rgba(0, 255, 255, 0.2);
+    color: #00FFFF;
+    border-left: 2px solid #00FFFF;
+}
+
+Plasma::ListView::item:hover {
+    background: rgba(255, 0, 255, 0.1);
+}
+
+/* Tab Bar - Interface modules */
+Plasma::TabBar {
+    background: transparent;
+}
+
+Plasma::TabBar::tab {
+    background: rgba(0, 15, 15, 0.8);
+    border: 1px solid rgba(0, 255, 255, 0.48);
+    border-bottom: none;
+    color: #64C0C0;
+    font-family: "Source Code Pro", monospace;
+    padding: 8px 16px;
+    margin-right: 2px;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.1);
+}
+
+Plasma::TabBar::tab:selected {
+    background: rgba(0, 255, 255, 0.15);
+    border: 1px solid #00FFFF;
+    border-bottom: none;
+    color: #00FFFF;
+}
+
+Plasma::TabBar::tab:hover {
+    background: rgba(255, 0, 255, 0.1);
+    color: #FF00FF;
+}

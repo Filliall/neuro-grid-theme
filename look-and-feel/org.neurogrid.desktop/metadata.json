@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "asupernova.2023@gmail.com",
+                "Name": "Fabio Lopes",
+                "Website": "https://www.quarkapps.com.br"
+            }
+        ],
+        "Category": "",
+        "Description": "Tema global cyberpunk para KDE Plasma 6 com visual neon e estilo neural.",
+        "Id": "org.neurogrid.desktop",
+        "License": "GPL-3.0",
+        "Name": "Neuro-Grid",
+        "Version": "1.0",
+        "Website": "https://www.quarkapps.com.br"
+    }
+}

@@ -1,0 +1,6 @@
+[Icon Theme]
+Name=Neuro-Grid Cursors
+Comment=Cyberpunk neural cursor theme for KDE Plasma 6
+Inherits=breeze_cursors
+Example=left_ptr
+Hidden=false

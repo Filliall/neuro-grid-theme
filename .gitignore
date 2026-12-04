@@ -1,0 +1,8 @@
+icon-theme.cache
+.icon-theme.cache
+*.bak
+*.swp
+*~
+__pycache__/
+*.pyc
+.DS_Store

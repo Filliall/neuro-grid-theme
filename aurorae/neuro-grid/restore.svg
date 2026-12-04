@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glow-hover" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g id="active-center">
+    <circle cx="12" cy="12" r="10" fill="rgba(0,255,255,0.1)" stroke="#00FFFF" stroke-width="1.5" filter="url(#glow)"/>
+    <rect x="9" y="5" width="8" height="8" fill="none" stroke="#00FFFF" stroke-width="1.2"/>
+    <rect x="7" y="9" width="8" height="8" fill="none" stroke="#00FFFF" stroke-width="1.2"/>
+  </g>
+
+  <g id="inactive-center" opacity="0.5">
+    <circle cx="12" cy="12" r="10" fill="rgba(0,255,255,0.05)" stroke="#00FFFF" stroke-width="1"/>
+    <rect x="9" y="5" width="8" height="8" fill="none" stroke="#00FFFF" stroke-width="1"/>
+    <rect x="7" y="9" width="8" height="8" fill="none" stroke="#00FFFF" stroke-width="1"/>
+  </g>
+
+  <g id="hover-center">
+    <circle cx="12" cy="12" r="10" fill="rgba(0,255,255,0.3)" stroke="#00FFFF" stroke-width="2" filter="url(#glow-hover)"/>
+    <rect x="9" y="5" width="8" height="8" fill="none" stroke="#00FFFF" stroke-width="1.5"/>
+    <rect x="7" y="9" width="8" height="8" fill="none" stroke="#00FFFF" stroke-width="1.5"/>
+  </g>
+
+  <g id="pressed-center">
+    <circle cx="12" cy="12" r="10" fill="rgba(0,255,255,0.5)" stroke="#00FFFF" stroke-width="2"/>
+    <rect x="9" y="5" width="8" height="8" fill="none" stroke="#00FFFF" stroke-width="2"/>
+    <rect x="7" y="9" width="8" height="8" fill="none" stroke="#00FFFF" stroke-width="2"/>
+  </g>
+</svg>

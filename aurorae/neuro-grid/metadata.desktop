@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Neuro-Grid
+Comment=Decoração de janelas estilo interface neural cyberpunk
+Type=Service
+X-KDE-ServiceTypes=KWin/WindowDecoration
+X-KDE-PluginInfo-Author=Fabio Lopes
+X-KDE-PluginInfo-Email=asupernova.2023@gmail.com
+X-KDE-PluginInfo-Name=neuro-grid
+X-KDE-PluginInfo-Version=1.0
+X-KDE-PluginInfo-License=GPLv3
+X-KDE-PluginInfo-Category=Window Decoration

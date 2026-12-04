@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Neuro-Grid
+Description=Cyberpunk Neon Theme for Plymouth
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/neuro-grid
+ScriptFile=/usr/share/plymouth/themes/neuro-grid/neuro-grid.script

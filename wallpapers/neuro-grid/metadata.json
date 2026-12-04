@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/Image",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "asupernova.2023@gmail.com",
+                "Name": "Fabio Lopes",
+                "Website": "https://www.quarkapps.com.br"
+            }
+        ],
+        "Id": "neuro-grid",
+        "License": "GPL-3.0",
+        "Name": "Neuro-Grid",
+        "Version": "2.0"
+    }
+}

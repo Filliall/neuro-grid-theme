@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="ofGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#00FFFF"/>
+    </linearGradient>
+    <filter id="ofGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <path d="M8,16 C8,13.2 10.2,11 13,11 L24.5,11 L30,17 L51,17 C53.8,17 56,19.2 56,22 L56,48 C56,50.8 53.8,53 51,53 L13,53 C10.2,53 8,50.8 8,48 Z"
+        fill="#0B0F1E" fill-opacity="0.92"
+        stroke="url(#ofGrad)" stroke-width="3.4" stroke-linejoin="round"
+        filter="url(#ofGlow)"/>
+  <path d="M12,24 L52,24" stroke="#00FFFF" stroke-opacity="0.45" stroke-width="1.4"/>
+  <g filter="url(#ofGlow)">
+    <line x1="22" y1="45" x2="32" y2="38" stroke="#00FFFF" stroke-width="1.8" stroke-opacity="0.85"/>
+    <line x1="32" y1="38" x2="42" y2="31" stroke="#FF00FF" stroke-width="1.8" stroke-opacity="0.85"/>
+    <circle cx="22" cy="45" r="3.2" fill="#00FFFF"/>
+    <circle cx="32" cy="38" r="3.6" fill="#00FFFF"/>
+    <circle cx="42" cy="31" r="3.2" fill="#FF00FF"/>
+    <circle cx="32" cy="38" r="1.4" fill="#FFFFFF"/>
+  </g>
+</svg>
